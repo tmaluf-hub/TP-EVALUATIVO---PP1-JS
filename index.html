@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATALOGO DE VIDEOJUEGOS - PP1 JS</title>
+    <style>
+        :root {
+            --BG-COLOR: #0f0f12;
+            --CARD-BG: #18181f;
+            --INPUT-BG: #22222b;
+            --TEXT-MAIN: #f0f0f5;
+            --TEXT-MUTED: #a0a0b0;
+            --ACCENT: #7c4dff;
+            --ACCENT-HOVER: #651fff;
+            --SUCCESS: #00e676;
+            --DANGER: #ff5252;
+            --SHADOW: rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--BG-COLOR);
+            color: var(--TEXT-MAIN);
+            margin: 0;
+            padding: 30px 20px;
+            line-height: 1.5;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #b388ff, var(--ACCENT));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--TEXT-MUTED);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+        }
+
+        .section-box {
+            background-color: var(--CARD-BG);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px var(--SHADOW);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            margin-bottom: 25px;
+        }
+
+        .section-box h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+            border-left: 4px solid var(--ACCENT);
+            padding-left: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--TEXT-MUTED);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background-color: var(--INPUT-BG);
+            color: #fff;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--ACCENT);
+            box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:active { transform: scale(0.98); }
+
+        .btn-primary {
+            background-color: var(--ACCENT);
+            color: white;
+            box-shadow: 0 4px 12px rgba(124, 77, 255, 0.3);
+        }
+
+        .btn-primary:hover { background-color: var(--ACCENT-HOVER); }
+
+        .btn-danger {
+            background-color: rgba(255, 82, 82, 0.1);
+            color: var(--DANGER);
+            border: 1px solid rgba(255, 82, 82, 0.2);
+        }
+
+        .btn-danger:hover {
+            background-color: var(--DANGER);
+            color: white;
+        }
+
+        .grid-juegos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card-juego {
+            background-color: rgba(255, 255, 255, 0.02);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card-juego:hover {
+            transform: translateY(-4px);
+            border-color: rgba(124, 77, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .card-juego h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .badge {
+            background-color: rgba(124, 77, 255, 0.15);
+            color: #b388ff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .card-juego p {
+            margin: 0 0 16px 0;
+            font-size: 0.9rem;
+            color: var(--TEXT-MUTED);
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .actions button {
+            padding: 8px;
+            margin: 0;
+            font-size: 0.8rem;
+            background-color: #22222b;
+            color: var(--TEXT-MAIN);
+            border-radius: 8px;
+        }
+
+        .actions button:hover {
+            background-color: #2d2d38;
+        }
+
+        .btn-fav-toggle {
+            margin: 0;
+            font-size: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .fav-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .fav-item span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .fav-item button {
+            width: auto;
+            margin: 0;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        #detalle-contenido {
+            background: rgba(255, 255, 255, 0.01);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>GESTOR DE VIDEOJUEGOS</h1>
+        <p>TIER DE JUEGOS</p>
+    </header>
+
+    <div class="container">
+        <main>
+            <div class="section-box">
+                <h2>CATALOGO DE JUEGOS</h2>
+                <div id="lista-juegos" class="grid-juegos"></div>
+            </div>
+
+            <div id="detalle-juego" class="section-box" style="display: none;">
+                <h2>DETALLE DEL VIDEOJUEGO</h2>
+                <div id="detalle-contenido"></div>
+                <button onclick="cerrarDetalle()" class="btn-danger">CERRAR DETALLE</button>
+            </div>
+        </main>
+
+        <aside>
+            <div class="section-box">
+                <h2 id="form-title">AÑADIR VIDEOJUEGO</h2>
+                <form id="juego-form">
+                    <input type="hidden" id="juego-id">
+
+                    <label>NOMBRE</label>
+                    <input type="text" id="juego-nombre" required minlength="2" maxlength="50" placeholder="Ej. FIFA 26">
+
+                    <label>GENERO</label>
+                    <input type="text" id="juego-genero" required minlength="3" maxlength="20" placeholder="Ej. Deportes">
+
+                    <label>PUNTUACION</label>
+                    <input type="number" id="juego-precio" placeholder="Ej. 10" min="0" max="10">
+
+                    <button type="submit" id="btn-submit" class="btn-primary">GUARDAR JUEGO</button>
+                    <button type="button" id="btn-cancelar" style="display:none;" onclick="restablecerFormulario()" class="btn-danger">CANCELAR EDICION</button>
+                </form>
+            </div>
+
+            <div class="section-box">
+                <h2>MIS FAVORITOS ⭐</h2>
+                <div id="lista-favoritos"></div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
